@@ -228,11 +228,30 @@ footer{opacity:0;animation:rise .8s var(--ease) .95s forwards;}
 .contact .h{font-size:12.5px;letter-spacing:.24em;color:var(--accent);font-weight:700;}
 .contact .t{font-size:clamp(18px,2.6vw,23px);font-weight:800;color:#FBFAF7;margin:10px 0 16px;letter-spacing:.03em;text-wrap:balance;}
 .contact .rows{display:flex;flex-wrap:wrap;gap:12px;}
-.contact .r{background:#312F29;border-radius:14px;padding:14px 20px;}
+.contact .r{background:#312F29;border-radius:14px;padding:14px 20px;
+  display:flex;align-items:center;flex-wrap:wrap;}
 .contact .who{background:#2A2823;color:var(--accent);font-size:16px;font-weight:800;letter-spacing:.05em;
   display:flex;align-items:center;}
 .contact .r b{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700;}
 .contact .r span{font-size:16px;margin-left:12px;color:#FBFAF7;letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.contact .r span{min-width:0;}
+.cp{position:relative;flex:none;margin-left:12px;width:36px;height:36px;border-radius:10px;
+  border:1px solid rgba(180,118,42,.42);background:transparent;color:var(--accent);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .2s var(--ease);}
+.cp:hover{background:rgba(180,118,42,.16);border-color:var(--accent);}
+.cp:active{transform:scale(.9);}
+.cp svg{width:15px;height:15px;display:block;}
+.cp .ok{display:none;}
+.cp .tip{position:absolute;left:50%;bottom:42px;transform:translate(-50%,4px);
+  background:#FBFAF7;color:#25241F;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  padding:4px 9px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.5);
+  transition:opacity .2s ease,transform .2s var(--ease);}
+.cp.done{color:#9BC98A;border-color:rgba(155,201,138,.62);background:rgba(155,201,138,.14);}
+.cp.done .go{display:none;}
+.cp.done .ok{display:block;}
+.cp.done .tip{opacity:1;transform:translate(-50%,0);}
 .contact a{color:#FBFAF7;text-decoration:none;border-bottom:1px solid rgba(180,118,42,.55);padding-bottom:1px;}
 .contact a:hover{color:var(--accent);border-color:var(--accent);}
 .contact .note{font-size:12px;color:var(--dark-faint);margin-top:16px;line-height:1.7;text-wrap:pretty;}
@@ -253,6 +272,7 @@ footer{font-size:12px;color:var(--ink-faint);letter-spacing:.06em;padding:34px 2
   .contact .h{color:#8A6023;}
   .contact .t,.contact .who,.contact .r span,.contact a{color:#111!important;}
   .contact .r{background:#F5F4F0!important;}
+  .contact .cp{display:none!important;}
   .contact .note{color:#666;}
   footer{padding:14px 0 0;color:#888;}
 }
@@ -623,9 +643,62 @@ const CONTACT={"h": "联系方式", "t": "", "who": "任杰 · 项目总监", "r
     '<div class="rows">'+
     (CONTACT.who?'<div class="r who">'+CONTACT.who+'</div>':'')+
     CONTACT.rows.map(function(r){
-      var v=r[1],href=r[0]==='电话'?('tel:'+v.replace(/[^\d+]/g,'')):(r[0]==='邮箱'?('mailto:'+v):'');
-      return '<div class="r"><b>'+r[0]+'</b><span>'+(href?'<a href="'+href+'">'+v+'</a>':v)+'</span></div>';}).join('')+'</div>'+
+      var v=r[1],isTel=r[0]==='电话',isMail=r[0]==='邮箱';
+      var plain=isTel?v.replace(/[^\d+]/g,''):v;
+      var href=isTel?('tel:'+plain):(isMail?('mailto:'+v):'');
+      var cp=(isTel||isMail)?('<button class="cp" type="button" data-copy="'+plain+'" aria-label="复制'+r[0]+'">'+
+        '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>'+
+        '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>'+
+        '<i class="tip" aria-hidden="true">已复制</i></button>'):'';
+      return '<div class="r"><b>'+r[0]+'</b><span>'+(href?'<a href="'+href+'">'+v+'</a>':v)+'</span>'+cp+'</div>';}).join('')+'</div>'+
     (CONTACT.note?'<div class="note">'+CONTACT.note+'</div>':'');
+
+  /* ---- 复制联系方式：优先 clipboard API，微信 WebView 等场景回退 execCommand ---- */
+  function legacyCopy(txt){
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.setAttribute('readonly',''); ta.setAttribute('aria-hidden','true');
+    ta.style.position='fixed'; ta.style.top='-999px'; ta.style.left='-999px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    var prev=document.activeElement;
+    ta.select();
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(err){ ok=false; }
+    document.body.removeChild(ta);
+    if(prev&&prev.focus){ try{ prev.focus(); }catch(err){} }
+    return ok;
+  }
+  function flash(btn,ok){
+    var tip=btn.querySelector('.tip');
+    if(tip) tip.textContent=ok?'已复制':'请长按复制';
+    btn.classList.add('done');
+    if(btn._cpt) window.clearTimeout(btn._cpt);
+    btn._cpt=window.setTimeout(function(){
+      btn.classList.remove('done'); btn._cpt=null;
+      if(tip) tip.textContent='已复制';
+    },1700);
+  }
+  function doCopy(txt,btn){
+    var nav=window.navigator||{};
+    if(nav.clipboard&&nav.clipboard.writeText){
+      try{
+        nav.clipboard.writeText(txt).then(function(){ flash(btn,true); },
+                                            function(){ flash(btn,legacyCopy(txt)); });
+        return;
+      }catch(err){}
+    }
+    flash(btn,legacyCopy(txt));
+  }
+  var contactEl=document.getElementById('contact');
+  if(contactEl) contactEl.addEventListener('click',function(e){
+    var t=e.target,btn=null;
+    while(t&&t!==contactEl){
+      if(t.className&&(' '+t.className+' ').indexOf(' cp ')>=0){ btn=t; break; }
+      t=t.parentNode;
+    }
+    if(!btn) return;
+    if(e.preventDefault) e.preventDefault();
+    doCopy(btn.getAttribute('data-copy')||'',btn);
+  });
 
   /* ---- boot ---- */
   applyMetrics();
