@@ -110,6 +110,17 @@
       .print-break {
         page-break-before: always;
       }
+      #printAll, #printAll * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #printAll img {
+        max-width: 100%;
+      }
+      #printAll .break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -884,11 +895,21 @@
         `).join('')}
 
         <div class="print-break border border-line rounded-2xl p-5 mb-6">
-          <h2 class="text-lg font-black mb-2">粮食题材叙事能力 · 鲁花 12 镜风格帧</h2>
-          <div class="grid grid-cols-4 gap-2 mb-3">
-            ${FRAMES.slice(0, 4).map(f => `<img src="${f.src}" alt="${f.title}" class="w-full h-24 object-cover rounded-lg border border-line" />`).join('')}
+          <h2 class="text-lg font-black mb-1">粮食题材叙事能力 · 鲁花 12 镜风格帧</h2>
+          <p class="text-[11px] text-inkSoft mb-3">12 镜全部列出，逐帧锁定光线、色彩与材质基准，可直接迁移为老米厂展厅氛围与影像节奏。</p>
+          <div class="grid grid-cols-3 gap-2.5 mb-3">
+            ${FRAMES.map((f, i) => `
+              <div class="border border-line rounded-lg overflow-hidden break-inside-avoid">
+                <div class="relative">
+                  <img src="${f.src}" alt="${f.title}" class="w-full block" />
+                  <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-charcoal text-white text-[9px] font-bold leading-none">${String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <p class="text-[10px] font-semibold px-1.5 pt-1 leading-tight">${f.title}</p>
+                <p class="text-[9px] text-inkSoft px-1.5 pb-1.5 leading-snug">${f.caption}</p>
+              </div>
+            `).join('')}
           </div>
-          <p class="text-xs text-inkSoft">从红封日记、老账本、粮站收购到地图与飞机，12 镜逐帧锁定光线、色彩与材质基准。主创：冯新（湖北美术学院油画专业，原 PIXOMONDO 资深视觉设计师），可为老米厂展厅氛围、纪录片色调与大米文创视觉前置预演。</p>
+          <p class="text-xs text-inkSoft">主创：冯新（湖北美术学院油画专业，原 PIXOMONDO 资深视觉设计师），可为老米厂展厅氛围、纪录片色调与大米文创视觉前置预演。</p>
         </div>
 
         <div class="print-break border border-line rounded-2xl p-5 mb-6">
