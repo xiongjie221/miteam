@@ -280,8 +280,8 @@
                 <div class="flex items-center gap-3">
                   <img src="assets/portrait_fengxin_v2.png" alt="冯新" class="w-10 h-10 rounded-xl object-cover object-top bg-plate border border-line" />
                   <div>
-                    <p class="text-xs font-black text-ink">主创：冯新 · 视觉总监</p>
-                    <p class="text-[11px] text-inkSoft">湖北美术学院 · 原 PIXOMONDO 资深视觉设计师</p>
+                    <p class="text-xs font-black text-ink">主创：冯新 · 品牌视觉 · 空间视觉设计</p>
+                    <p class="text-[11px] text-inkSoft">湖北美术学院油画专业 · 原 PIXOMONDO 资深视觉设计师</p>
                   </div>
                 </div>
                 <span class="px-2.5 py-1 rounded-full bg-amberLight text-amberGrain text-[11px] font-bold">粮油题材预演</span>
@@ -559,7 +559,7 @@
         portrait: ASSET_BASE + 'portrait_renjie.png',
         badge: '对外唯一接口',
         summary: '管理线总统筹，统一调度策划、视觉、影像、工程四条线进度与质量；自持老米厂口述史与农时影像全案策划拍摄。',
-        edu: '北京电影学院摄影专业 · 制片人／导演／摄影师',
+        edu: '北京电影学院摄影专业',
         works: '摄影指导：纪录片《第三极》《奇遇人生第二季》《稷下学宫》《何以为家》；导演：《野望羌塘》《回宅／报国寺的一天》',
         joint: '汉口国际交往中心（统筹与影像）· 武汉投促中心「汉港之家」（项目统筹）',
         focus: ['项目进度与质量总控', '对甲方唯一对接接口', '厂脉口述史与农时影像策划']
@@ -567,11 +567,11 @@
       {
         index: '02',
         name: '熊杰',
-        role: '全案策划',
+        role: '全案策划 · 内容主线',
         portrait: ASSET_BASE + 'portrait_xiongjie.png',
         badge: '叙事与活化主线',
         summary: '负责需求分析转化、展陈内容主线与单元脚本、开馆及节点节庆活化策划、跨主管部门及媒体协同与落地内容校准。',
-        edu: '中南财经政法大学金融学本科 · 项目总策划／全案统筹',
+        edu: '中南财经政法大学金融学本科',
         works: '冬奥通赛事服务解决方案、江网 WTA 赛事助手全案策划、喜洲古镇丰收节、大理户外产业大会、巍山小吃节全案统筹',
         joint: '汉口国际交往中心（展陈内容）· 武汉投促中心「汉港之家」（全案统筹）',
         focus: ['展陈大纲与单元脚本', '节庆 IP 与活化动线策划', '政企媒协同与口径对齐']
@@ -583,7 +583,7 @@
         portrait: ASSET_BASE + 'portrait_fengxin_v2.png',
         badge: '风格帧与导视总控',
         summary: '负责博物馆整体 VI 系统、空间视觉与风格帧定调、展陈平面版式、园区标识导视系统及材质工艺还原规范。',
-        edu: '湖北美术学院油画系本科 · 原 PIXOMONDO 资深视觉设计师',
+        edu: '湖北美术学院油画专业',
         works: '鲁花粮油品牌视觉升级（12 镜年代叙事风格帧）、敦煌文化主题空间视觉、多个品牌展览与快闪空间视觉',
         joint: '武汉投促中心「汉港之家」（空间视觉）· 武昌实验中学校史馆及博物馆（视觉落地）',
         focus: ['VI 系统与空间风格帧', '展陈平面与标识导视', '印刷材质与落地品控']
@@ -591,11 +591,11 @@
       {
         index: '04',
         name: '林志刚',
-        role: '工程总负责',
+        role: '工程总负责 · 施工验收',
         portrait: ASSET_BASE + 'portrait_linzhigang.png',
         badge: '图纸深化 · 施工 · 验收',
         summary: '负责概念方案转全套可施工、可验收施工图，统筹现场施工组织与工期质量管控，完成竣工验收归档与运营移交培训。',
-        edu: '多年展陈及公共空间工程管理经验 · 工程总负责',
+        edu: '多年展陈及公共空间工程管理经验',
         works: '湖北省武昌实验中学校史馆及博物馆（2,600㎡，8 个月一次过验）、汉口国际交往中心（3,000㎡，3 个月刚性交付）',
         joint: '汉口国际交往中心（施工与验收）· 武昌实验中学校史馆及博物馆（施工与验收）',
         focus: ['全套施工图深化排雷', '现场施工组织与工期管控', '竣工验收与运营移交培训']
@@ -788,40 +788,37 @@
 
     function renderTeam() {
       document.getElementById('teamGrid').innerHTML = TEAM.map(m => `
-        <div class="bg-paper rounded-3xl border border-line p-5 flex flex-col justify-between gap-4 hover:border-amberGrain transition-colors">
-          <div class="space-y-3">
-            <div class="flex items-center gap-3.5">
-              <div class="w-16 h-16 rounded-2xl bg-plate border border-line overflow-hidden shrink-0">
-                <img src="${m.portrait}" alt="${m.name}" class="w-full h-full object-cover object-top" />
-              </div>
-              <div class="min-w-0">
-                <span class="inline-block px-2 py-0.5 rounded-full bg-amberLight text-amberGrain text-[10px] font-bold">${m.badge}</span>
-                <h3 class="text-xl font-black text-ink mt-1">${m.name}</h3>
-                <p class="text-xs font-semibold text-inkSoft">${m.role}</p>
-              </div>
+        <div class="bg-paper rounded-3xl border border-line p-5 flex flex-col gap-3.5 hover:border-amberGrain transition-colors">
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 rounded-2xl bg-plate border border-line overflow-hidden shrink-0">
+              <img src="${m.portrait}" alt="${m.name}" class="w-full h-full object-cover object-top" />
             </div>
-
-            <p class="text-[11px] font-semibold text-amberGrain leading-relaxed">${m.edu}</p>
-            <p class="text-xs text-inkSoft leading-relaxed">${m.summary}</p>
-
-            <div class="rounded-xl bg-rice border border-line p-3">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-amberGrain">代表项目 / 作品</p>
-              <p class="text-[11px] text-ink mt-1 leading-relaxed">${m.works}</p>
-            </div>
-            <div class="rounded-xl border border-dashed border-amberGrain/50 bg-amberLight/40 p-3">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-amberGrain">团队共同交付</p>
-              <p class="text-[11px] text-ink mt-1 leading-relaxed">${m.joint}</p>
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold tracking-wider text-amberGrain">${m.index}</p>
+              <h3 class="text-xl font-black text-ink leading-tight">${m.name}</h3>
             </div>
           </div>
 
-          <ul class="space-y-1.5 pt-3 border-t border-line">
-            ${m.focus.map(f => `
-              <li class="flex items-center gap-2 text-xs font-semibold text-ink">
-                <span class="w-1.5 h-1.5 rounded-full bg-amberGrain shrink-0"></span>
-                <span>${f}</span>
-              </li>
-            `).join('')}
-          </ul>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-inkFaint">职责</p>
+            <p class="text-sm font-black text-ink mt-0.5">${m.role}</p>
+            <p class="text-[11px] text-inkSoft mt-0.5">${m.edu}</p>
+          </div>
+
+          <div class="rounded-xl bg-rice border border-line p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amberGrain">项目负责业务</p>
+            <p class="text-[11px] text-ink mt-1 leading-relaxed">${m.summary}</p>
+          </div>
+
+          <div class="rounded-xl bg-rice border border-line p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amberGrain">代表项目 / 作品</p>
+            <p class="text-[11px] text-ink mt-1 leading-relaxed">${m.works}</p>
+          </div>
+
+          <div class="rounded-xl border border-dashed border-amberGrain/50 bg-amberLight/40 p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amberGrain">团队共同交付</p>
+            <p class="text-[11px] text-ink mt-1 leading-relaxed">${m.joint}</p>
+          </div>
         </div>
       `).join('');
     }
@@ -928,9 +925,10 @@
             <div class="border border-line rounded-xl p-3.5 flex items-start gap-3">
               <img src="${m.portrait}" alt="${m.name}" class="w-14 h-14 rounded-lg object-cover object-top bg-plate" />
               <div class="text-xs">
-                <p class="font-black text-sm">${m.name} · <span class="text-amberGrain">${m.role}</span></p>
+                <p class="font-black text-sm">${m.name}</p>
+                <p class="text-[11px] text-amberGrain font-bold">职责：${m.role}</p>
                 <p class="text-[11px] text-inkSoft">${m.edu}</p>
-                <p class="text-inkSoft mt-1">${m.summary}</p>
+                <p class="text-[11px] text-ink mt-1"><strong>项目负责业务：</strong>${m.summary}</p>
                 <p class="text-[11px] text-ink mt-1"><strong>代表项目：</strong>${m.works}</p>
                 <p class="text-[11px] text-ink mt-1"><strong>团队共同交付：</strong>${m.joint}</p>
               </div>
