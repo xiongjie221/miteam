@@ -223,8 +223,8 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
           <div>
             <p class="editorial-eyebrow text-xs font-bold uppercase text-amberGrain">GRAIN NARRATIVE CAPABILITY · 12 FRAMES</p>
-            <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1">粮食题材的叙事能力，已有可交付的实证</h2>
-            <p class="text-xs sm:text-sm text-inkSoft mt-2 max-w-2xl leading-relaxed">不是“找一张参考图”，而是主创团队已为头部粮油品牌逐镜交付过一整套视觉语言——同一套方法可直接前置预演老米厂的展厅氛围、影像色调与文创视觉。</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1">粮食题材叙事能力 · 12 镜风格帧实证</h2>
+            <p class="text-xs sm:text-sm text-inkSoft mt-2 max-w-2xl leading-relaxed">主创团队已为头部粮油品牌完整交付的一整套视觉语言体系，可作为参考老米厂的展厅氛围、影像色调与文创视觉。</p>
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-plate border border-line text-xs font-semibold text-inkSoft self-start md:self-auto">
             主创同源能力 · 12 镜风格帧实证
@@ -263,15 +263,15 @@
                 <div class="space-y-3 text-xs sm:text-sm text-inkSoft leading-relaxed">
                   <div class="flex items-start gap-2.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-amberGrain mt-2 shrink-0"></span>
-                    <span><strong class="text-ink font-semibold">12 镜逐帧定调：</strong>从红封日记、老账本、粮站收购到地图与飞机，光线、色彩、构图与材质基准逐镜锁定，可直接作为摄影、施工、印刷的统一参照。</span>
+                    <span><strong class="text-ink font-semibold">12 镜逐帧定调：</strong>逐镜锁定光线、色彩、构图与材质基准，可直接作为摄影、施工、印刷的统一参照。</span>
                   </div>
                   <div class="flex items-start gap-2.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-amberGrain mt-2 shrink-0"></span>
-                    <span><strong class="text-ink font-semibold">方法可迁移：</strong>同一套风格帧方法前置预演老米厂展厅氛围、纪录片色调与大米文创视觉，避免空间冷硬说教。</span>
+                    <span><strong class="text-ink font-semibold">题材覆盖完整：</strong>从红封日记、老账本、粮站收购到产业出海，完整覆盖粮食题材的年代叙事与产业表达。</span>
                   </div>
                   <div class="flex items-start gap-2.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-amberGrain mt-2 shrink-0"></span>
-                    <span><strong class="text-ink font-semibold">主创同源：</strong>冯新，曾任 PIXOMONDO 资深视觉设计师，多年品牌展览与主题空间视觉经验，擅长把内容叙事与个性视觉统一在同一张画面里。</span>
+                    <span><strong class="text-ink font-semibold">主创同源：</strong>主创冯新，原 PIXOMONDO 资深视觉设计师，擅长将内容叙事与个性视觉统一落地。</span>
                   </div>
                 </div>
               </div>
@@ -892,8 +892,8 @@
         `).join('')}
 
         <div class="print-break border border-line rounded-2xl p-5 mb-6">
-          <h2 class="text-lg font-black mb-1">粮食题材叙事能力 · 鲁花 12 镜风格帧</h2>
-          <p class="text-[11px] text-inkSoft mb-3">12 镜全部列出，逐帧锁定光线、色彩与材质基准，可直接迁移为老米厂展厅氛围与影像节奏。</p>
+          <h2 class="text-lg font-black mb-1">粮食题材叙事能力 · 鲁花 12 镜风格帧实证</h2>
+          <p class="text-[11px] text-inkSoft mb-3">主创团队已为头部粮油品牌完整交付的一整套视觉语言体系，可作为参考老米厂的展厅氛围、影像色调与文创视觉。</p>
           <div class="grid grid-cols-3 gap-2.5 mb-3">
             ${FRAMES.map((f, i) => `
               <div class="border border-line rounded-lg overflow-hidden break-inside-avoid">
@@ -970,12 +970,12 @@
 
       // Luhua 12-frame gallery
       document.getElementById('openLuhuaLightbox').addEventListener('click', () => {
-        openLightbox(FRAMES, 0, '粮食题材叙事能力 · 鲁花 12 镜风格帧');
+        openLightbox(FRAMES, 0, '粮食题材叙事能力 · 鲁花 12 镜风格帧实证');
       });
       document.getElementById('luhuaGallery').addEventListener('click', e => {
         const thumb = e.target.closest('[data-luhua-idx]');
         if (!thumb) return;
-        openLightbox(FRAMES, parseInt(thumb.dataset.luhuaIdx, 10), '粮食题材叙事能力 · 鲁花 12 镜风格帧');
+        openLightbox(FRAMES, parseInt(thumb.dataset.luhuaIdx, 10), '粮食题材叙事能力 · 鲁花 12 镜风格帧实证');
       });
 
       // Delegated clicks for thumbs, lightbox triggers, copy buttons
