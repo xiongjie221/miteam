@@ -148,7 +148,7 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-inkSoft" aria-label="主导航">
-        <a href="#projects" class="hover:text-ink transition-colors">三大同类工程</a>
+        <a href="#projects" class="hover:text-ink transition-colors">两大同类工程</a>
         <a href="#concept" class="hover:text-ink transition-colors">粮油叙事能力</a>
         <a href="#team" class="hover:text-ink transition-colors">核心班底</a>
         <a href="#contact" class="hover:text-ink transition-colors">项目对接</a>
@@ -167,7 +167,7 @@
     </div>
 
     <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-paper px-4 py-3 space-y-1">
-      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-rice">三大同类工程实绩</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-rice">两大同类工程实绩</a>
       <a href="#concept" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-rice">粮食叙事能力（鲁花 12 镜）</a>
       <a href="#team" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-rice">核心主创与职责分工</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ink hover:bg-rice">单一对接窗口</a>
@@ -175,15 +175,15 @@
   </header>
 
   <main class="no-print">
-    <!-- 1. THREE SIMILAR ENGINEERING PROJECTS -->
-    <!-- 2. THREE SIMILAR ENGINEERING PROJECTS (IMAGE-FIRST SHOWCASE) -->
+    <!-- 1. TWO SIMILAR ENGINEERING PROJECTS -->
+    <!-- 2. TWO SIMILAR ENGINEERING PROJECTS (IMAGE-FIRST SHOWCASE) -->
     <section id="projects" class="py-12 sm:py-14 border-b border-line">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div>
             <p class="editorial-eyebrow text-xs font-bold uppercase text-amberGrain">CORE SIMILAR PROJECTS</p>
-            <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1">三大同类展陈工程实绩</h2>
-            <p class="text-xs sm:text-sm text-inkSoft mt-2 max-w-2xl leading-relaxed">方案获得认可之后，客户真正要确认的是：这支团队能否把方案变成现实。三项工程覆盖招商展厅、城市客厅与公立博物馆，均由本团队贯通交付。</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-ink mt-1">两大同类展陈工程实绩</h2>
+            <p class="text-xs sm:text-sm text-inkSoft mt-2 max-w-2xl leading-relaxed">方案获得认可之后，客户真正要确认的是：这支团队能否把方案变成现实。两项工程覆盖招商展厅／城市客厅（同一展厅）与公立博物馆，均由本团队贯通交付。</p>
           </div>
 
           <div class="inline-flex items-center p-1 rounded-full bg-plate border border-line self-start sm:self-auto" role="group" aria-label="案例视图切换">
@@ -191,7 +191,7 @@
               逐项精看
             </button>
             <button id="projModeAllBtn" type="button" class="px-4 py-1.5 rounded-full text-xs font-semibold text-inkSoft hover:text-ink transition-colors">
-              三项全景平铺
+              两项全景平铺
             </button>
           </div>
         </div>
@@ -477,55 +477,36 @@
       { src: ASSET_BASE + 'mt14_12_06d616a6.jpg', title: '手按红封 · 情感收束', caption: '老人的手按在红封日记上，以人的温度完成整段叙事的收束' }
     ];
 
-    const PROJECT_ORDER = ['hankou', 'wuchang_school', 'hangang'];
+    const PROJECT_ORDER = ['hankou', 'wuchang_school'];
 
     const PROJECTS = [
       {
         id: 'hankou',
         index: '01',
-        name: '汉口国际交往中心',
-        shortName: '汉口国际交往中心',
-        subtitle: '硚口区对外招商展示项目 · 展陈视觉与刚性落地',
+        name: '汉口国际交往中心 · 汉港城市客厅',
+        shortName: '汉口国际交往中心 · 汉港城市客厅',
+        subtitle: '恒隆广场 L43 · 武汉投促中心「汉港之家」· 策展概念到刚性竣工',
         statusBadge: '已完工 · 3,000㎡ / 3 个月刚性交付',
-        tags: ['3,000㎡', '3 个月刚性竣工', '深木纹展墙 × 多媒体', '历史地名拼版字墙'],
-        summary: '硚口区对外招商重点接待大厅与主题展陈空间，在刚性节点下 3 个月完成概念深化、展陈视觉落地、施工组织到竣工验收。',
-        chain: ['需求转化', '展陈视觉深化', '施工组织', '竣工验收'],
-        chainText: '从概念深化到竣工验收全链承接，刚性节点下 3 个月完成交付。',
-        highlights: [
-          { label: '叙事与视觉手法', text: '深木纹工业质感展墙、近代至“十五五”工业基因演进线、27/32/75 寸屏嵌入式集成，以及《汉源叙》老汉口街巷木刻拼版字墙。' },
-          { label: '展柜与工艺深化', text: '定制实物展柜（1100×500mm 球拍展柜）与 20–50mm 多层立体展板厚度管控，确保效果图 1:1 落地不走样。' },
-          { label: '对米厂活化的直接迁移', text: '老米厂“厂脉历史线”可直接复用《工业基因线》与《汉源叙》字墙手法，且团队已验证高压工期下的政企刚性交付能力。' }
-        ],
-        images: [
-          { src: ASSET_BASE + 'lzg_e32.jpg', title: '汉口国际交往中心 · 已完工实景', caption: '3,000㎡ 招商接待大厅与展示空间实景交付' },
-          { src: ASSET_BASE + 'mt14_13_f1d49a0d.jpg', title: '《很江湖》主题展墙视觉方案', caption: '武汉两江百湖水系与内陆创新之轴大尺度展墙' },
-          { src: ASSET_BASE + 'mt14_14_548f1119.jpg', title: '《工业基因线》历史演进长墙', caption: '萌发→汇流→造物→开放→支撑→转型→跃迁工业脉络叙事' },
-          { src: ASSET_BASE + 'mt14_15_fa7ed04f.jpg', title: '《娜 就是武汉》实物展柜与多媒体', caption: '1100×500mm 定制实物展柜结合曲线动线与多尺寸嵌入式屏幕' },
-          { src: ASSET_BASE + 'mt14_16_349edc00.jpg', title: '《汉源叙》老汉口历史地名拼版字墙', caption: '高度适配老米厂厂脉记忆墙的拼版字块视觉表达' }
-        ]
-      },
-      {
-        id: 'hangang',
-        index: '03',
-        name: '恒隆广场 L43 · 汉港城市客厅',
-        shortName: '恒隆广场 L43 汉港城市客厅',
-        subtitle: '武汉投促中心「汉港之家」· 策展概念与复合空间设计',
-        statusBadge: '策展概念 · 参观×接待双动线',
-        tags: ['一主两副叙事线', '参观/功能双动线', '弧形展墙与宣讲剧场', '艺术装置集成'],
-        summary: '武汉投促中心高空城市客厅，集城市主题展厅、宣讲剧场、政务综合接待与洽谈会议于一体的复合型展陈空间。',
-        chain: ['策展概念', '双动线规划', '空间视觉', '艺术装置方案'],
-        chainText: '本阶段交付策展概念与空间视觉方案，验证复合功能展厅的规划能力。',
+        tags: ['3,000㎡', '3 个月刚性竣工', '一主两副叙事线', '参观/接待双动线', '历史地名拼版字墙'],
+        summary: '对外招商重点接待大厅与高空城市客厅，集城市主题展厅、宣讲剧场、政务综合接待与洽谈会议于一体；同一个展厅由本团队自策展概念、双动线规划一路做到展陈视觉落地与竣工验收，刚性节点下 3 个月完成交付。',
+        chain: ['需求转化', '策展概念', '双动线规划', '空间视觉', '艺术装置方案', '展陈视觉深化', '施工组织', '竣工验收'],
+        chainText: '同一个展厅从策展概念到竣工验收全链承接，刚性节点下 3 个月完成交付。',
         highlights: [
           { label: '双动线复合规划', text: '平面上清晰分离「蓝色·展厅参观动线」与「绿色·政务接待/会议使用动线」，互不干扰且提升空间日常坪效。' },
-          { label: '一主两副策展体系', text: '以“很江湖 → 产业现在将来时 → 武汉生活方式”三篇章串联，配合弧形发光展墙、立体图文时间轴、宣讲剧场及极目楚天艺术装置。' },
-          { label: '对米厂活化的直接迁移', text: '精准对口老米厂“博物馆常设展陈 + 国投接待/研学宣讲/市集活动”复合功能需求，从规划源头避免单一展馆闲置。' }
+          { label: '一主两副策展体系与展墙落地', text: '以“很江湖 → 产业现在将来时 → 武汉生活方式”三篇章串联；深木纹工业质感展墙、27/32/75 寸屏嵌入式集成、1100×500mm 定制实物展柜与《汉源叙》拼版字墙，确保效果图 1:1 落地不走样。' },
+          { label: '对米厂活化的直接迁移', text: '精准对口老米厂“博物馆常设展陈 + 国投接待/研学宣讲/市集活动”复合功能需求，厂脉历史线可直接复用《工业基因线》与《汉源叙》字墙手法；团队已验证高压工期下的政企刚性交付能力。' }
         ],
         images: [
-          { src: ASSET_BASE + 'mt14_17_2f7192e4.jpg', title: '平面双动线规划图', caption: '蓝线展厅参观动线 × 绿线功能使用动线，兼顾展陈与日常运营' },
-          { src: ASSET_BASE + 'mt14_18_cb0f6759.jpg', title: '三大空间调性定义', caption: '公共空间、展厅空间与功能接待空间的材质与氛围统一' },
-          { src: ASSET_BASE + 'mt14_19_ef9d3c07.jpg', title: '历史时间轴与图文展墙意向', caption: '大尺度线性时间轴与嵌入式文献展陈模块' },
-          { src: ASSET_BASE + 'mt14_20_ec2c5280.jpg', title: '环形宣讲剧场与沉浸空间', caption: '用于主题推介、研学沙龙与影像展映的多功能剧场' },
-          { src: ASSET_BASE + 'mt14_21_53b4ffb5.jpg', title: '展厅多媒体与艺术装置标注图', caption: 'LED、图文信息墙与“极目楚天”艺术装置落位规划' }
+          { src: ASSET_BASE + 'mt14_13_2f7192e4.jpg', title: '策展概念｜平面双动线规划图', caption: '蓝线展厅参观动线 × 绿线功能使用动线，兼顾展陈与日常运营' },
+          { src: ASSET_BASE + 'mt14_14_cb0f6759.jpg', title: '策展概念｜三大空间调性定义', caption: '公共空间、展厅空间与功能接待空间的材质与氛围统一' },
+          { src: ASSET_BASE + 'mt14_15_ef9d3c07.jpg', title: '策展概念｜历史时间轴与图文展墙意向', caption: '大尺度线性时间轴与嵌入式文献展陈模块' },
+          { src: ASSET_BASE + 'mt14_16_ec2c5280.jpg', title: '策展概念｜环形宣讲剧场与沉浸空间', caption: '用于主题推介、研学沙龙与影像展映的多功能剧场' },
+          { src: ASSET_BASE + 'mt14_17_53b4ffb5.jpg', title: '策展概念｜展厅多媒体与艺术装置标注图', caption: 'LED、图文信息墙与“极目楚天”艺术装置落位规划' },
+          { src: ASSET_BASE + 'mt14_18_f1d49a0d.jpg', title: '视觉深化｜《很江湖》主题展墙视觉方案', caption: '武汉两江百湖水系与内陆创新之轴大尺度展墙' },
+          { src: ASSET_BASE + 'mt14_19_548f1119.jpg', title: '视觉深化｜《工业基因线》历史演进长墙', caption: '萌发→汇流→造物→开放→支撑→转型→跃迁工业脉络叙事' },
+          { src: ASSET_BASE + 'mt14_20_fa7ed04f.jpg', title: '视觉深化｜《娜 就是武汉》实物展柜与多媒体', caption: '1100×500mm 定制实物展柜结合曲线动线与多尺寸嵌入式屏幕' },
+          { src: ASSET_BASE + 'mt14_21_349edc00.jpg', title: '视觉深化｜《汉源叙》老汉口历史地名拼版字墙', caption: '高度适配老米厂厂脉记忆墙的拼版字块视觉表达' },
+          { src: ASSET_BASE + 'lzg_e32.jpg', title: '竣工实景｜招商接待大厅与展示空间', caption: '3,000㎡ 招商接待大厅与展示空间实景交付' }
         ]
       },
       {
@@ -561,7 +542,7 @@
         summary: '管理线总统筹，统一调度策划、视觉、影像、工程四条线进度与质量；自持老米厂口述史与农时影像全案策划拍摄。',
         edu: '北京电影学院摄影专业',
         works: '摄影指导：纪录片《第三极》《奇遇人生第二季》《稷下学宫》《何以为家》；导演：《野望羌塘》《回宅／报国寺的一天》',
-        joint: '汉口国际交往中心（统筹与影像）· 武汉投促中心「汉港之家」（项目统筹）',
+        joint: '汉口国际交往中心 · 汉港城市客厅（项目统筹 · 双动线规划 · 影像制作）',
         focus: ['项目进度与质量总控', '对甲方唯一对接接口', '厂脉口述史与农时影像策划']
       },
       {
@@ -573,7 +554,7 @@
         summary: '负责需求分析转化、展陈内容主线与单元脚本、开馆及节点节庆活化策划、跨主管部门及媒体协同与落地内容校准。',
         edu: '中南财经政法大学金融学本科',
         works: '冬奥通赛事服务解决方案、江网 WTA 赛事助手全案策划、喜洲古镇丰收节、大理户外产业大会、巍山小吃节全案统筹',
-        joint: '汉口国际交往中心（展陈内容）· 武汉投促中心「汉港之家」（全案统筹）',
+        joint: '汉口国际交往中心 · 汉港城市客厅（展陈内容 · 全案统筹）',
         focus: ['展陈大纲与单元脚本', '节庆 IP 与活化动线策划', '政企媒协同与口径对齐']
       },
       {
@@ -585,7 +566,7 @@
         summary: '负责博物馆整体 VI 系统、空间视觉与风格帧定调、展陈平面版式、园区标识导视系统及材质工艺还原规范。',
         edu: '湖北美术学院油画专业',
         works: '鲁花粮油品牌视觉升级（12 镜年代叙事风格帧）、敦煌文化主题空间视觉、多个品牌展览与快闪空间视觉',
-        joint: '武汉投促中心「汉港之家」（空间视觉）· 武昌实验中学校史馆及博物馆（视觉落地）',
+        joint: '汉口国际交往中心 · 汉港城市客厅（空间视觉与风格帧）· 武昌实验中学校史馆及博物馆（视觉落地）',
         focus: ['VI 系统与空间风格帧', '展陈平面与标识导视', '印刷材质与落地品控']
       },
       {
@@ -596,8 +577,8 @@
         badge: '图纸深化 · 施工 · 验收',
         summary: '负责概念方案转全套可施工、可验收施工图，统筹现场施工组织与工期质量管控，完成竣工验收归档与运营移交培训。',
         edu: '多年展陈及公共空间工程管理经验',
-        works: '湖北省武昌实验中学校史馆及博物馆（2,600㎡，8 个月一次过验）、汉口国际交往中心（3,000㎡，3 个月刚性交付）',
-        joint: '汉口国际交往中心（施工与验收）· 武昌实验中学校史馆及博物馆（施工与验收）',
+        works: '湖北省武昌实验中学校史馆及博物馆（2,600㎡，8 个月一次过验）、汉口国际交往中心 · 汉港城市客厅（3,000㎡，3 个月刚性交付）',
+        joint: '汉口国际交往中心 · 汉港城市客厅（施工与验收）· 武昌实验中学校史馆及博物馆（施工与验收）',
         focus: ['全套施工图深化排雷', '现场施工组织与工期管控', '竣工验收与运营移交培训']
       }
     ];
@@ -880,11 +861,15 @@
               <span class="text-xs font-bold text-amberGrain">${p.statusBadge}</span>
             </div>
             <p class="text-xs text-inkSoft mb-3">${p.summary}</p>
-            <div class="grid grid-cols-2 gap-3 mb-3">
-              ${p.images.slice(0, 4).map(img => `
-                <div class="border border-line rounded-xl overflow-hidden">
-                  <img src="${img.src}" alt="${img.title}" class="w-full h-36 object-cover" />
-                  <p class="text-[11px] font-semibold p-2">${img.title}</p>
+            <div class="grid ${p.images.length >= 9 ? 'grid-cols-4 gap-2' : 'grid-cols-2 gap-3'} mb-3">
+              ${p.images.map((img, i) => `
+                <div class="border border-line rounded-lg overflow-hidden break-inside-avoid">
+                  <div class="relative">
+                    <img src="${img.src}" alt="${img.title}" class="w-full block" />
+                    <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-charcoal text-white text-[9px] font-bold leading-none">${String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <p class="${p.images.length >= 9 ? 'text-[9px]' : 'text-[11px]'} font-semibold px-1.5 pt-1 leading-tight">${img.title}</p>
+                  <p class="${p.images.length >= 9 ? 'text-[8px]' : 'text-[10px]'} text-inkSoft px-1.5 pb-1.5 leading-snug">${img.caption}</p>
                 </div>
               `).join('')}
             </div>
